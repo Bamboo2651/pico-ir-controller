@@ -38,6 +38,16 @@ py -m mpremote connect auto mip install "github:peterhinch/micropython_ir/ir_tx"
 
 実行するときはMicroPicoへ再接続し、対象ファイルを開いて`MicroPico: Run Current File on Board`を使う。
 
-PCアプリ、USBシリアルの命令受付、Wi-Fi操作はまだ作っていない。
+## Windowsの登録アプリ
+
+VS1838Bの出力をGP16、5639の白線をGP15に接続する。PicoにMicroPythonと上記の `ir_tx` をセットアップしておく。
+
+初回はPCで `py -m pip install -r pc-app/requirements.txt` を実行する。VS CodeでMicroPicoを切断してから、`pc-app/起動.pyw` を開く。コマンドで起動する場合は `py pc-app/main.py` を使う。
+
+1. 「登録開始」を押して、8秒以内にVS1838Bへ向けてリモコンのボタンを短く押す。
+2. 名前を付けて保存する。信号はWindowsの `%LOCALAPPDATA%\PicoIRController\signals.json` に保存される。
+3. 通知領域のアイコンを右クリックし、登録した名前を押すと送信する。ウィンドウを閉じても通知領域に残る。「終了」でアプリを閉じる。
+
+受信したパルスの長さを保存し、38 kHzで再送する。約40 ms以上の無信号を区切りとして1つの信号を取り込む。異なる搬送波周波数が必要な機器や、複数フレームを必要とする操作は機器ごとの確認が必要。
 
 配線を変えるときはUSBを抜く。LEDには電流制限抵抗と駆動回路を使い、家庭用100V配線や照明内部には触れない。
