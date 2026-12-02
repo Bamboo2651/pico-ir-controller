@@ -14,8 +14,12 @@ ERRORS = {
 }
 
 
+def pico_ports():
+    return [port.device for port in list_ports.comports() if port.vid == 0x2E8A and port.pid == 0x0005]
+
+
 def exchange(pulses=None):
-    ports = [port.device for port in list_ports.comports() if port.vid == 0x2E8A and port.pid == 0x0005]
+    ports = pico_ports()
     if len(ports) != 1:
         raise RuntimeError("MicroPythonを起動したPicoをUSBで1台接続してください。")
 
